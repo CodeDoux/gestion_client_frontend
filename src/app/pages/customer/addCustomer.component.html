@@ -1,0 +1,85 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Modifier Client' : 'Ajouter Client' }}</h2>
+
+  <div class="form-wrapper">
+    <form [formGroup]="customerForm" (ngSubmit)="onSubmit()" novalidate>
+      <h4>Informations de connexion</h4>
+      
+      <div class="mb-3">
+        <label for="nom">Nom</label>
+        <input 
+          type="text" 
+          id="nom"
+          class="form-control" 
+          [class.is-invalid]="submitted && f['nom'].errors"
+          formControlName="nom"
+          placeholder="Entrez le nom complet">
+        <div *ngIf="submitted && f['nom'].errors" class="text-danger">
+          Le nom complet est obligatoire (min 3 caractères).
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email"
+          class="form-control" 
+          [class.is-invalid]="submitted && f['email'].errors"
+          formControlName="email"
+          placeholder="exemple@email.com">
+        <div *ngIf="submitted && f['email'].errors" class="text-danger">
+          Email invalide
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone">Téléphone</label>
+        <input 
+          type="text" 
+          id="phone"
+          class="form-control" 
+          [class.is-invalid]="submitted && f['phone'].errors"
+          formControlName="phone"
+          placeholder="77 123 45 67">
+        <div *ngIf="submitted && f['phone'].errors" class="text-danger">
+          Téléphone invalide (format 77/78/76/70/75 + 7 chiffres)
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="status">Status</label>
+        <select 
+          id="status" 
+          class="form-control" 
+          [class.is-invalid]="submitted && f['status'].errors"
+          formControlName="status">
+          <option value="">Sélectionnez un status</option>
+          <option value="actif">Actif</option>
+          <option value="inactif">Inactif</option>
+        </select>
+        <div *ngIf="submitted && f['status'].errors" class="text-danger">
+          Le status est obligatoire
+        </div>
+      </div>
+
+      <!-- Message d'erreur global -->
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Boutons -->
+      <div class="button-group">
+        <button class="btn btn-success" type="submit">
+          {{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}
+        </button>
+        <button 
+          class="btn btn-secondary" 
+          type="button" 
+          routerLink="/customers">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

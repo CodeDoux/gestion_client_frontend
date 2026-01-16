@@ -1,0 +1,46 @@
+<div class="customer-container">
+  <h1>Gestion client (CRUD)</h1>
+  
+  <div class="content-wrapper">
+    <div class="header-section">
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Rechercher..."
+        (input)="onSearch($event)">
+      <a class="btn-add" routerLink="/addCustomer">Ajouter client</a>
+    </div>
+    
+    <div class="table-container">
+      <table class="table-users">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let client of clients">
+            <td>
+              <div class="name-cell">
+                <input type="checkbox">
+                <span>{{client.nom}}</span>
+              </div>
+            </td>
+            <td><input type="checkbox"> {{client.email}}</td>
+            <td><input type="checkbox"> {{client.phone}}</td>
+            <td><input type="checkbox"> {{client.status}}</td>
+            <td class="actions-cell">
+              <a class="action-link" [routerLink]="['/updateCustomer', client.id]">Modifier</a>
+              <span class="action-separator">|</span>
+              <a class="action-link" (click)="deleteclient(client.id)" style="cursor: pointer;">Supprimer</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
